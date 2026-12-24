@@ -16,7 +16,7 @@ Desktop Snow makes it snow on your Windows desktop. The snow settles on top of y
 ## Download and run
 
 1. Download `DesktopSnow.exe` from the [latest release](https://github.com/UGGIGGI/DesktopSnow/releases/latest).
-2. Put it in a folder of its own, because it saves its settings next to itself.
+2. Put it anywhere you like.
 3. Run it. There is nothing to install.
 
 You need 64-bit Windows. Developed and tested on Windows 11. The exe is not code-signed, so Windows may show a warning the first time you run it.
@@ -29,13 +29,17 @@ The snow starts and the settings window opens. The snow keeps falling after you 
 | Stop the program | Choose **Stop snow** in the settings window, or **Exit** in the tray menu |
 | Start without the settings window | Run `DesktopSnow.exe --background` |
 
+### Remove it
+
+Turn off **Start with Windows**, stop the program, then delete the exe and the `%APPDATA%\DesktopSnow` folder.
+
 ### Build it yourself
 
 Run `build.cmd` to create `DesktopSnow.exe`. It uses the .NET Framework 4 compiler that comes with Windows, so there is no SDK or library to install.
 
 ## Settings
 
-Changes apply immediately and are saved to `DesktopSnow.ini`, next to the exe.
+Changes apply immediately and are saved to `%APPDATA%\DesktopSnow\DesktopSnow.ini`, so no settings file appears next to the exe. A `DesktopSnow.ini` left next to the exe by an earlier copy is moved there automatically.
 
 | Setting | Range | Default | Key in the ini file |
 |---|---|---|---|
