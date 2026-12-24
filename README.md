@@ -1,77 +1,79 @@
-# 바탕화면 눈 (Desktop Snow)
+# Desktop Snow
 
-![설정 창의 겨울 풍경](docs/banner.png)
+![The winter landscape in the settings window](docs/banner.png)
 
-Windows 바탕화면에 눈이 내리는 프로그램입니다. 눈은 창 위와 작업표시줄 위에 쌓이고, 마우스로 치우거나 굴려서 눈덩이로 만들어 던질 수 있습니다.
+Desktop Snow makes it snow on your Windows desktop. The snow settles on top of your windows and the taskbar, and you can brush it off with the mouse or roll it into snowballs and throw them.
 
-## 기능
+## Features
 
-- **눈 내리기:** 창이 최대화되거나 전체 화면이 되면 그 모니터의 눈은 숨고, 창을 줄이면 다시 보입니다.
-- **쌓이기:** 창 윗부분과 작업표시줄 위에 조금씩 쌓입니다. 창을 옮기면 쌓인 눈도 함께 움직입니다.
-- **마우스로 만지기:** 마우스를 갖다 대면 눈이 치워지고, 눈을 굴리면 눈덩이가 됩니다.
-- **눈덩이:** 잡아서 옮기거나 던질 수 있습니다. 정한 높이보다 높은 곳에서 떨어지거나 다른 창, 화면 바깥쪽에 부딪히면 부서집니다.
-- **방해하지 않기:** 눈이나 눈덩이에 마우스를 올렸을 때 외에는 클릭이 모두 아래 창으로 전달됩니다.
-- **언어:** 한국어, English, 日本語, Français, 简体中文, Русский
+- **Snowfall:** The snow hides on a monitor while a window there is maximized or full screen, and comes back when you make the window smaller.
+- **Settling:** Snow slowly builds up on window tops and above the taskbar. When you move a window, its snow moves with it.
+- **Brush and roll:** Touch the snow with the mouse to clear it, or roll it into a snowball.
+- **Snowballs:** Grab, move and throw them. They break when they fall from higher than the height you set, or when they hit another window or the edge of the screen.
+- **Stays out of the way:** Clicks go straight through to the window below, except when the mouse is over snow or a snowball.
+- **Languages:** English, 한국어, 日本語, Français, 简体中文, Русский
 
-## 빌드와 실행
+## Build and run
 
-Windows에 들어 있는 .NET Framework 4 컴파일러를 쓰므로 SDK나 다른 라이브러리를 설치할 필요가 없습니다. 64비트 Windows가 필요하며, Windows 11에서 개발하고 확인했습니다.
+You need 64-bit Windows. The build uses the .NET Framework 4 compiler that comes with Windows, so there is no SDK or library to install. Developed and tested on Windows 11.
 
 ```bat
 build.cmd
 DesktopSnow.exe
 ```
 
-실행하면 눈이 내리면서 설정 창이 열립니다. 설정 창을 닫아도 눈은 계속 내립니다.
+The snow starts and the settings window opens. The snow keeps falling after you close the settings window.
 
-| 하고 싶은 일 | 방법 |
+| To do this | Do this |
 |---|---|
-| 설정 다시 열기 | 트레이의 눈덩이 아이콘을 클릭하거나 exe를 한 번 더 실행 |
-| 끄기 | 설정 창의 **눈 끄기** 또는 트레이 메뉴의 **종료** |
-| 설정 창 없이 시작 | `DesktopSnow.exe --background` |
+| Open the settings again | Click the snowball icon in the notification area, or run the exe again |
+| Stop the program | Choose **Stop snow** in the settings window, or **Exit** in the tray menu |
+| Start without the settings window | Run `DesktopSnow.exe --background` |
 
-## 설정
+## Settings
 
-바꾼 값은 바로 적용되고, exe와 같은 폴더의 `DesktopSnow.ini`에 저장됩니다.
+Changes apply immediately and are saved to `DesktopSnow.ini`, next to the exe.
 
-| 항목 | 범위 | 기본값 | ini 키 |
+| Setting | Range | Default | Key in the ini file |
 |---|---|---|---|
-| 눈 내리는 양 (1920×1080 기준) | 10~600개 | 125개 | `amount` |
-| 눈 내리는 속도 | 20~300% | 100% | `speed` |
-| 눈이 쌓이는 최대 높이 | 0~100px | 18px | `height` |
-| 눈덩이가 부서지는 높이 | 50~1500px | 300px | `breakDrop` |
-| 눈이 쌓이지 않을 창 | 실행 중인 프로그램에서 선택 | 없음 | `exclude` (프로그램마다 한 줄) |
-| 언어 | `ko` `en` `ja` `fr` `zh` `ru` | Windows 표시 언어 | `lang` |
+| Amount of snow (per 1920×1080 of screen) | 10–600 flakes | 125 flakes | `amount` |
+| Falling speed | 20–300% | 100% | `speed` |
+| Maximum snow depth | 0–100 px | 18 px | `height` |
+| Drop height that breaks a snowball | 50–1500 px | 300 px | `breakDrop` |
+| Windows to keep free of snow | Any running program | None | `exclude` (one line per program) |
+| Language | `en` `ko` `ja` `fr` `zh` `ru` | `en` | `lang` |
 
-트레이 메뉴에서는 30fps 절전 모드, 뒤에 깔린 최대화 창 무시, Windows 시작 시 자동 실행, 쌓인 눈 치우기, 일시 정지를 쓸 수 있습니다.
+To change the language, use the globe button at the top right of the settings window.
 
-## 성능
+The tray menu also has a 30 fps power saver, an option to ignore maximized windows in the background, start with Windows, clear all settled snow, and pause.
 
-개발에 쓴 PC 한 대에서 모니터 1대, 60fps로 측정한 값입니다. PC에 따라 달라집니다.
+## Performance
 
-| 상태 | CPU (코어 1개 기준) | GPU | 메모리 |
+Measured on one development PC with one monitor at 60 fps. Your numbers will differ.
+
+| State | CPU (of one core) | GPU | Memory |
 |---|---|---|---|
-| 기본값 | 약 1.5% | 약 17% | 34MB |
-| 모든 값 최대 | 약 3% | 약 26% | 35MB |
-| 최대화 창에 가려 숨은 상태 | 거의 0% | 약 0.3% | - |
+| Default settings | about 1.5% | about 17% | 34 MB |
+| Everything at maximum | about 3% | about 26% | 35 MB |
+| Hidden behind a maximized window | close to 0% | about 0.3% | – |
 
-- Direct3D 11과 DirectComposition으로 눈 전체를 한 번의 인스턴스 드로우로 그리고, 바뀐 부분만 지웁니다.
-- 전역 마우스 후킹을 쓰지 않습니다. 눈이나 눈덩이 위에 있을 때만 커서 아래에 작은 투명 창을 둡니다.
-- 설정 창은 별도 프로세스라서 닫으면 쓰던 메모리가 모두 반환됩니다.
+- All the snow is drawn in a single instanced draw call with Direct3D 11 and DirectComposition, and only the parts that changed are erased.
+- There is no global mouse hook. A small invisible window sits under the cursor only while it is over snow or a snowball.
+- The settings window is a separate process, so closing it frees all the memory it used.
 
-## 소스 구조
+## Source files
 
-| 파일 | 내용 |
+| File | Contents |
 |---|---|
-| `src/Program.cs` | 시작, 메인 루프, 창 추적, 트레이 메뉴 |
-| `src/World.cs` | 눈송이, 쌓인 눈, 눈덩이 시뮬레이션 |
-| `src/Gpu.cs` | Direct3D 11 / DirectComposition 렌더러와 셰이더 |
-| `src/Settings.cs` | ini 읽기와 저장, 자동 실행, 프로그램 판별 |
-| `src/SettingsWindow.cs` | 설정 창 |
-| `src/SettingsControls.cs` | 설정 창의 겨울 풍경, 슬라이더, 목록 등 |
-| `src/Lang.cs` | 모든 언어의 문구 |
-| `src/Native.cs` | Windows API 선언 |
+| `src/Program.cs` | Startup, main loop, window tracking, tray menu |
+| `src/World.cs` | Simulation of flakes, settled snow and snowballs |
+| `src/Gpu.cs` | Direct3D 11 / DirectComposition renderer and shaders |
+| `src/Settings.cs` | Reading and saving the ini file, start with Windows, finding which program owns a window |
+| `src/SettingsWindow.cs` | The settings window |
+| `src/SettingsControls.cs` | Its winter landscape, sliders, list and other controls |
+| `src/Lang.cs` | All texts in every language |
+| `src/Native.cs` | Windows API declarations |
 
-언어를 추가하려면 `src/Lang.cs`의 `Codes`, `Names`, `Fonts`와 각 문구 줄 끝에 항목을 하나씩 더하면 됩니다.
+To add a language, append one entry to `Codes`, `Names` and `Fonts` in `src/Lang.cs`, and one to the end of every row of text.
 
-설정 창의 풍경은 이미지 파일 없이 코드로 그립니다.
+The landscape in the settings window is drawn in code, without image files.
