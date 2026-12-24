@@ -13,14 +13,13 @@ Desktop Snow makes it snow on your Windows desktop. The snow settles on top of y
 - **Stays out of the way:** Clicks go straight through to the window below, except when the mouse is over snow or a snowball.
 - **Languages:** English, 한국어, 日本語, Français, 简体中文, Русский
 
-## Build and run
+## Download and run
 
-You need 64-bit Windows. The build uses the .NET Framework 4 compiler that comes with Windows, so there is no SDK or library to install. Developed and tested on Windows 11.
+1. Download `DesktopSnow.exe` from the [latest release](https://github.com/UGGIGGI/DesktopSnow/releases/latest).
+2. Put it in a folder of its own, because it saves its settings next to itself.
+3. Run it. There is nothing to install.
 
-```bat
-build.cmd
-DesktopSnow.exe
-```
+You need 64-bit Windows. Developed and tested on Windows 11. The exe is not code-signed, so Windows may show a warning the first time you run it.
 
 The snow starts and the settings window opens. The snow keeps falling after you close the settings window.
 
@@ -29,6 +28,10 @@ The snow starts and the settings window opens. The snow keeps falling after you 
 | Open the settings again | Click the snowball icon in the notification area, or run the exe again |
 | Stop the program | Choose **Stop snow** in the settings window, or **Exit** in the tray menu |
 | Start without the settings window | Run `DesktopSnow.exe --background` |
+
+### Build it yourself
+
+Run `build.cmd` to create `DesktopSnow.exe`. It uses the .NET Framework 4 compiler that comes with Windows, so there is no SDK or library to install.
 
 ## Settings
 
