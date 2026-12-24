@@ -47,7 +47,7 @@ namespace DesktopSnow
 
             StatusOn = { "이 창을 닫아도 눈은 계속 내려요", "The snow keeps falling after you close this window", "このウィンドウを閉じても雪は降り続けます", "La neige continue même si vous fermez cette fenêtre", "关闭此窗口后，雪仍会继续下", "Снег будет идти и после закрытия этого окна" },
             StatusOff = { "지금은 눈이 꺼져 있어요", "The snow is off right now", "今は雪が止まっています", "La neige est arrêtée pour l'instant", "现在没有下雪", "Сейчас снег выключен" },
-            SaveFailed = { "설정을 저장할 수 없어요. 폴더 쓰기 권한을 확인해 주세요.", "Settings can't be saved. Check that the program's folder is writable.", "設定を保存できません。フォルダーの書き込み権限を確認してください。", "Enregistrement impossible. Vérifiez les droits d'écriture du dossier.", "无法保存设置，请检查文件夹的写入权限。", "Не удалось сохранить настройки. Проверьте права на запись в папку." },
+            SaveFailed = { "설정을 저장할 수 없어요. 폴더 쓰기 권한을 확인해 주세요.", "Settings can't be saved. Check that the settings folder is writable.", "設定を保存できません。フォルダーの書き込み権限を確認してください。", "Enregistrement impossible. Vérifiez les droits d'écriture du dossier.", "无法保存设置，请检查文件夹的写入权限。", "Не удалось сохранить настройки. Проверьте права на запись в папку." },
 
         // ---------------------------------------------------------------- tray menu
 

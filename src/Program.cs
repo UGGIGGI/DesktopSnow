@@ -35,6 +35,7 @@ namespace DesktopSnow
         static void Main(string[] args)
         {
             bool first, background = Array.IndexOf(args, "--background") >= 0;
+            Settings.MoveOldFile();
             if (Array.IndexOf(args, "--settings") >= 0) { SettingsWindow.Run(); return; }
             using (Mutex mx = new Mutex(true, "DesktopSnow.SingleInstance", out first))
             {

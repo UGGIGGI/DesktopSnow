@@ -25,8 +25,30 @@ namespace DesktopSnow
         public readonly List<string> excluded = new List<string>();     // executable names, lower case
 
         public static string ExePath { get { return Assembly.GetExecutingAssembly().Location; } }
-        static string IniPath { get { return Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "DesktopSnow.ini"); } }
-        public static bool Exists { get { return File.Exists(IniPath); } }
+        static readonly string Folder = FindFolder(), IniPath = Path.Combine(Folder, "DesktopSnow.ini");
+
+        static string FindFolder()
+        {
+#if TEST
+            string t = Environment.GetEnvironmentVariable("SNOW_DATA"); if (t != null) return t;
+#endif
+            return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "DesktopSnow");
+        }
+
+        /// Early builds kept the file next to the exe: move it to its new place, unless there already is one.
+        public static void MoveOldFile()
+        {
+            string old = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "DesktopSnow.ini");
+            try
+            {
+                if (!File.Exists(old) || File.Exists(IniPath)) return;
+                Directory.CreateDirectory(Folder);
+                File.Copy(old, IniPath);
+                File.Delete(old);
+            }
+            catch (IOException) { }
+            catch (UnauthorizedAccessException) { }
+        }
 
         static int Clamp(int v, int[] range) { return Math.Max(range[0], Math.Min(range[1], v)); }
 
@@ -72,6 +94,7 @@ namespace DesktopSnow
             try
             {
                 // Replace in one step so the other process never sees a half-written file.
+                Directory.CreateDirectory(Folder);
                 string tmp = IniPath + ".tmp";
                 File.WriteAllText(tmp, b.ToString(), new UTF8Encoding(false));
                 if (File.Exists(IniPath)) File.Replace(tmp, IniPath, null); else File.Move(tmp, IniPath);
