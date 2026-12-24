@@ -1,5 +1,4 @@
 using System;
-using System.Globalization;
 
 namespace DesktopSnow
 {
@@ -11,19 +10,14 @@ namespace DesktopSnow
         public static readonly string[] Names = { "한국어", "English", "日本語", "Français", "简体中文", "Русский" };
         static readonly string[] Fonts = { "Malgun Gothic", "Segoe UI", "Yu Gothic UI", "Segoe UI", "Microsoft YaHei UI", "Segoe UI" };
 
-        static int cur = FromWindows();
+        const int Default = 1; // English until the user picks a language
+        static int cur = Default;
         public static int Current { get { return cur; } }
         public static string Font { get { return Fonts[cur]; } }
         public static string T(string[] row) { return row[cur]; }
 
-        /// null (nothing chosen yet) follows the display language of Windows.
-        public static void Use(string code) { int i = Array.IndexOf(Codes, code); cur = i >= 0 ? i : FromWindows(); }
-
-        static int FromWindows()
-        {
-            int i = Array.IndexOf(Codes, CultureInfo.CurrentUICulture.TwoLetterISOLanguageName);
-            return i >= 0 ? i : 1; // English for everything else
-        }
+        /// null (nothing chosen yet) means the default language.
+        public static void Use(string code) { int i = Array.IndexOf(Codes, code); cur = i >= 0 ? i : Default; }
 
         // ---------------------------------------------------------------- settings window
 

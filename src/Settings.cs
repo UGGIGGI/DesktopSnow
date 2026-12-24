@@ -21,7 +21,7 @@ namespace DesktopSnow
 
         public int amount = AmountRange[2], speed = SpeedRange[2], height = HeightRange[2], breakDrop = BreakRange[2];
         public bool eco, frontOnly;
-        public string lang;                                             // one of L.Codes, null = same as Windows
+        public string lang;                                             // one of L.Codes, null = not chosen yet
         public readonly List<string> excluded = new List<string>();     // executable names, lower case
 
         public static string ExePath { get { return Assembly.GetExecutingAssembly().Location; } }
